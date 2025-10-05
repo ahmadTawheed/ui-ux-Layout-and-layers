@@ -1,0 +1,1852 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>التخطيط والطبقات - Ahmed Tawheed</title>
+    
+    <!-- External Libraries -->
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css">
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&display=swap');
+        
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #f43f5e;
+            --accent: #8b5cf6;
+            --light: #f8fafc;
+            --dark: #1e293b;
+            --success: #10b981;
+            --warning: #f59e0b;
+        }
+        
+        * {
+            font-family: 'Tajawal', sans-serif;
+        }
+        
+        body {
+            background-color: #f1f5f9;
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .card-shadow {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        
+        .hover-scale {
+            transition: transform 0.3s ease;
+        }
+        
+        .hover-scale:hover {
+            transform: scale(1.03);
+        }
+        
+        .section-padding {
+            padding: 80px 0;
+        }
+        
+        .swiper {
+            width: 100%;
+            height: 100%;
+        }
+        
+        .swiper-slide {
+            text-align: center;
+            font-size: 18px;
+            background: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 12px;
+        }
+        
+        .quiz-option {
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+        
+        .quiz-option:hover {
+            background-color: #e0e7ff;
+            transform: translateX(-5px);
+            border-color: var(--primary);
+        }
+        
+        .quiz-option.selected {
+            border-color: var(--primary);
+            background-color: #e0e7ff;
+        }
+        
+        .quiz-option.correct {
+            background-color: #dcfce7;
+            border-color: var(--success);
+            color: var(--success);
+        }
+        
+        .quiz-option.incorrect {
+            background-color: #fee2e2;
+            border-color: var(--secondary);
+            color: var(--secondary);
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .progress-bar {
+            height: 8px;
+            background-color: #e2e8f0;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            border-radius: 4px;
+            transition: width 0.5s ease;
+        }
+        
+        .interactive-example {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .interactive-example:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        .design-principle-card {
+            border-left: 4px solid var(--primary);
+        }
+        
+        .ui-example {
+            transition: all 0.3s ease;
+        }
+        
+        .ui-example:hover {
+            border-color: var(--primary);
+            transform: translateY(-3px);
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            right: 0;
+            background-color: var(--primary);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .floating-button {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            cursor: pointer;
+            z-index: 100;
+            transition: all 0.3s ease;
+        }
+        
+        .floating-button:hover {
+            transform: scale(1.1);
+        }
+        
+        .mobile-menu {
+            display: none;
+        }
+        
+        @media (max-width: 768px) {
+            .mobile-menu {
+                display: block;
+            }
+            
+            .desktop-menu {
+                display: none;
+            }
+        }
+        
+        .layout-example {
+            position: relative;
+            background-color: #f3f4f6;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 15px;
+        }
+        
+        .layout-element {
+            position: absolute;
+            background-color: #6366f1;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 12px;
+        }
+        
+        .grid-system {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .grid-column {
+            background-color: rgba(99, 102, 241, 0.2);
+            border-radius: 4px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+        }
+        
+        .layer-example {
+            position: relative;
+            height: 200px;
+            background-color: #f3f4f6;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .layer {
+            position: absolute;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 12px;
+        }
+        
+        /* Quiz specific styles */
+        .question-container {
+            min-height: 300px;
+        }
+        
+        .quiz-feedback {
+            animation: slideIn 0.5s ease;
+        }
+        
+        @keyframes slideIn {
+            from { 
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .result-badge {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            margin: 5px;
+        }
+        
+        .result-badge.correct {
+            background-color: #dcfce7;
+            color: var(--success);
+        }
+        
+        .result-badge.incorrect {
+            background-color: #fee2e2;
+            color: var(--secondary);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center">
+                    <div class="w-12 h-12 rounded-full gradient-bg flex items-center justify-center text-white font-bold text-xl">
+                        S
+                    </div>
+                    <h1 class="text-xl font-bold mr-3">Ahmed Tawheed</h1>
+                </div>
+                
+                <nav class="desktop-menu">
+                    <ul class="flex space-x-8 space-x-reverse">
+                        <li><a href="#intro" class="nav-link text-gray-700 hover:text-indigo-600">المقدمة</a></li>
+                        <li><a href="#layout-elements" class="nav-link text-gray-700 hover:text-indigo-600">عناصر التخطيط</a></li>
+                        <li><a href="#examples" class="nav-link text-gray-700 hover:text-indigo-600">أمثلة</a></li>
+                        <li><a href="#ui-ux" class="nav-link text-gray-700 hover:text-indigo-600">UI/UX</a></li>
+                        <li><a href="#quiz" class="nav-link text-gray-700 hover:text-indigo-600">اختبار</a></li>
+                    </ul>
+                </nav>
+                
+                <button class="mobile-menu text-gray-700 focus:outline-none" id="mobile-menu-button">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div class="mobile-menu hidden bg-white py-4 px-4 shadow-lg" id="mobile-menu">
+            <ul class="space-y-3">
+                <li><a href="#intro" class="block text-gray-700 hover:text-indigo-600 py-2">المقدمة</a></li>
+                <li><a href="#layout-elements" class="block text-gray-700 hover:text-indigo-600 py-2">عناصر التخطيط</a></li>
+                <li><a href="#examples" class="block text-gray-700 hover:text-indigo-600 py-2">أمثلة</a></li>
+                <li><a href="#ui-ux" class="block text-gray-700 hover:text-indigo-600 py-2">UI/UX</a></li>
+                <li><a href="#quiz" class="block text-gray-700 hover:text-indigo-600 py-2">اختبار</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="gradient-bg text-white section-padding">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0" data-aos="fade-right">
+                    <h1 class="text-4xl md:text-5xl font-bold mb-4">التخطيط والطبقات</h1>
+                    <p class="text-xl mb-6">شرح مفصل لعناصر التخطيط والطبقات في التصميم</p>
+                    <div class="flex space-x-4 space-x-reverse">
+                        <a href="#layout-elements" class="bg-white text-indigo-600 px-6 py-3 rounded-lg font-medium hover:bg-gray-100 transition">
+                            ابدأ التعلم
+                        </a>
+                        <a href="#quiz" class="bg-transparent border-2 border-white text-white px-6 py-3 rounded-lg font-medium hover:bg-white hover:text-indigo-600 transition">
+                            اختبر معلوماتك
+                        </a>
+                    </div>
+                </div>
+                <div class="md:w-1/2 flex justify-center" data-aos="fade-left">
+                    <div class="relative">
+                        <div class="w-64 h-64 md:w-80 md:h-80 rounded-full bg-white bg-opacity-20 flex items-center justify-center">
+                            <i class="fas fa-layer-group text-8xl"></i>
+                        </div>
+                        <div class="absolute -top-4 -right-4 w-16 h-16 rounded-full bg-red-500 flex items-center justify-center animate-bounce">
+                            <i class="fas fa-th text-2xl text-white"></i>
+                        </div>
+                        <div class="absolute -bottom-4 -left-4 w-16 h-16 rounded-full bg-blue-500 flex items-center justify-center animate-bounce" style="animation-delay: 0.5s">
+                            <i class="fas fa-border-all text-2xl text-white"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Introduction Section -->
+    <section id="intro" class="section-padding bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="text-3xl font-bold mb-4">مقدمة سريعة</h2>
+                <div class="w-24 h-1 bg-indigo-600 mx-auto"></div>
+            </div>
+            
+            <div class="max-w-3xl mx-auto bg-indigo-50 rounded-xl p-8 card-shadow" data-aos="fade-up">
+                <p class="text-lg mb-4">التخطيط والطبقات (Layout & Layers) هما من أهم أسس التصميم سواء للطباعة، الويب، أو واجهات التطبيقات. الفكرة الأساسية: إزاي ترتّب العناصر بصريًا عشان توصل رسالة واضحة، وإزاي تستخدم الطبقات لتنظيم العناصر وترتيب الأولويات والعمق. هنتكلم عن كل حاجة بالتفصيل الممل — يعني مفاهيم، قواعد عملية، أمثلة متدرجة في الصعوبة، دورهم في UI/UX، وكمان اختبار متعدد الاختيارات للتحقق من الفهم.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Layout Elements Section -->
+    <section id="layout-elements" class="section-padding bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="text-3xl font-bold mb-4">عناصر الموضوع الأساسية</h2>
+                <div class="w-24 h-1 bg-indigo-600 mx-auto"></div>
+            </div>
+            
+            <div class="space-y-12">
+                <!-- Visual Balance -->
+                <div class="bg-white rounded-xl p-8 card-shadow" data-aos="fade-up">
+                    <h3 class="text-2xl font-bold mb-6 text-indigo-700">توازن بصري (Visual Balance)</h3>
+                    <p class="mb-6">توزيع "الوزن البصري" للعناصر على الصفحة بحيث المظهر يبقى مستقر ومريح للعين.</p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                        <div>
+                            <h4 class="text-xl font-bold mb-4 text-purple-700">أنواع التوازن:</h4>
+                            <ul class="space-y-3">
+                                <li class="flex items-start">
+                                    <i class="fas fa-circle text-xs text-purple-500 mt-1.5 ml-2"></i>
+                                    <div>
+                                        <span class="font-bold">متماثل (Symmetrical):</span> نفس العناصر على الجنبين — ثابت ومرتب.
+                                    </div>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-circle text-xs text-purple-500 mt-1.5 ml-2"></i>
+                                    <div>
+                                        <span class="font-bold">غير متماثل (Asymmetrical):</span> عناصر مختلفة لكن موزونة عبر الحجم، اللون، الكثافة — ديناميكي وأنيق.
+                                    </div>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-circle text-xs text-purple-500 mt-1.5 ml-2"></i>
+                                    <div>
+                                        <span class="font-bold">شعاعي (Radial):</span> عناصر تدور حول نقطة مركزية (مثل شعار أو بوستر).
+                                    </div>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-circle text-xs text-purple-500 mt-1.5 ml-2"></i>
+                                    <div>
+                                        <span class="font-bold">قائم على الكتلة/الوزن (Visual weight):</span> لون غامق، عنصر كبير، صورة بملمس لها وزن بصري أعلى.
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <div class="flex flex-col justify-center">
+                            <div class="layout-example h-40 mb-4">
+                                <div class="layout-element" style="width: 40%; height: 60%; top: 20%; left: 30%; background-color: #6366f1;">متماثل</div>
+                                <div class="layout-element" style="width: 40%; height: 60%; top: 20%; right: 30%; background-color: #6366f1;">متماثل</div>
+                            </div>
+                            <div class="layout-example h-40">
+                                <div class="layout-element" style="width: 30%; height: 70%; top: 15%; left: 20%; background-color: #8b5cf6;">غير متماثل</div>
+                                <div class="layout-element" style="width: 50%; height: 40%; top: 45%; right: 15%; background-color: #6366f1;">غير متماثل</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-yellow-50 p-4 rounded-lg border-r-4 border-yellow-500">
+                        <p class="font-medium">ملاحظات عملية: المسافات الفارغة (white space) بتلعب دور كبير في التوازن — مش لازم تملأ كل المساحة.</p>
+                    </div>
+                </div>
+                
+                <!-- Layers -->
+                <div class="bg-white rounded-xl p-8 card-shadow" data-aos="fade-up">
+                    <h3 class="text-2xl font-bold mb-6 text-indigo-700">استخدام الطبقات لتنظيم وترتيب العناصر (Layers)</h3>
+                    <p class="mb-6">ترتيب العناصر في محور العمق (z-index) — مين فوق ومين تحت.</p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                        <div>
+                            <h4 class="text-xl font-bold mb-4 text-purple-700">استخدامات الطبقات:</h4>
+                            <ul class="space-y-3">
+                                <li class="flex items-start">
+                                    <i class="fas fa-circle text-xs text-purple-500 mt-1.5 ml-2"></i>
+                                    <div>
+                                        <span class="font-bold">فصل الخلفية عن المحتوى.</span>
+                                    </div>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-circle text-xs text-purple-500 mt-1.5 ml-2"></i>
+                                    <div>
+                                        <span class="font-bold">عمل overlays (مثل مودال أو شريط تنبيهات).</span>
+                                    </div>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-circle text-xs text-purple-500 mt-1.5 ml-2"></i>
+                                    <div>
+                                        <span class="font-bold">تسهيل التعديل والتنقل في ملفات التصميم (Figma, Photoshop).</span>
+                                    </div>
+                                </li>
+                            </ul>
+                            
+                            <div class="mt-6 bg-gray-100 p-4 rounded-lg">
+                                <h4 class="font-bold mb-2">قواعد عملية:</h4>
+                                <p>سمّ اللّيرات (header, hero-bg, card-cta)؛ اجعل الطبقات مترابطة في مجموعات (groups) بحسب الوظيفة.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex flex-col justify-center">
+                            <div class="layer-example">
+                                <div class="layer" style="width: 80%; height: 80%; top: 10%; left: 10%; background-color: #d1d5db; z-index: 1;">الخلفية</div>
+                                <div class="layer" style="width: 60%; height: 60%; top: 20%; left: 20%; background-color: #9ca3af; z-index: 2;">طبقة وسطى</div>
+                                <div class="layer" style="width: 40%; height: 40%; top: 30%; left: 30%; background-color: #6366f1; z-index: 3;">طبقة أمامية</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Hierarchy -->
+                <div class="bg-white rounded-xl p-8 card-shadow" data-aos="fade-up">
+                    <h3 class="text-2xl font-bold mb-6 text-indigo-700">ترتيب العناصر (Hierarchy / Order)</h3>
+                    <p class="mb-6">ترتيب العناصر حسب الأهمية بحيث يروح نظر المستخدم لأهم شيء أولًا.</p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                        <div>
+                            <h4 class="text-xl font-bold mb-4 text-purple-700">أدوات ترتيب العناصر:</h4>
+                            <ul class="space-y-3">
+                                <li class="flex items-start">
+                                    <i class="fas fa-circle text-xs text-purple-500 mt-1.5 ml-2"></i>
+                                    <div>
+                                        <span class="font-bold">الحجم (bigger = more important).</span>
+                                    </div>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-circle text-xs text-purple-500 mt-1.5 ml-2"></i>
+                                    <div>
+                                        <span class="font-bold">اللون (ألوان قوية تلفت الانتباه).</span>
+                                    </div>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-circle text-xs text-purple-500 mt-1.5 ml-2"></i>
+                                    <div>
+                                        <span class="font-bold">التباين (contrast).</span>
+                                    </div>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-circle text-xs text-purple-500 mt-1.5 ml-2"></i>
+                                    <div>
+                                        <span class="font-bold">التوضيع (proximity) والتجميع.</span>
+                                    </div>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-circle text-xs text-purple-500 mt-1.5 ml-2"></i>
+                                    <div>
+                                        <span class="font-bold">المحاذاة (alignment) والتسلسل البصري (F-pattern, Z-pattern).</span>
+                                    </div>
+                                </li>
+                            </ul>
+                            
+                            <div class="mt-6 bg-gray-100 p-4 rounded-lg">
+                                <h4 class="font-bold mb-2">الهدف:</h4>
+                                <p>توجيه المستخدم لخطوة معينة (CTA) أو تمرير رسالة بسرعة.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex flex-col justify-center">
+                            <div class="bg-white p-6 rounded-lg border border-gray-200">
+                                <h1 class="text-3xl font-bold mb-2">عنوان رئيسي</h1>
+                                <h2 class="text-xl font-semibold mb-2">عنوان فرعي</h2>
+                                <p class="text-base mb-4">نص عادي. هذا مثال على التسلسل الهرمي للعناصر حيث يكون العنوان الرئيسي أكبر وأكثر وضوحًا، يليه العنوان الفرعي، ثم النص العادي.</p>
+                                <button class="px-4 py-2 bg-indigo-600 text-white rounded-lg font-medium">زر رئيسي</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Grid Systems -->
+                <div class="bg-white rounded-xl p-8 card-shadow" data-aos="fade-up">
+                    <h3 class="text-2xl font-bold mb-6 text-indigo-700">مفهوم الشبكات (Grid Systems)</h3>
+                    <p class="mb-6">شبكة هي نظام خطوط عمودية/أفقية بيساعد في وضع العناصر متناسقة.</p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                        <div>
+                            <h4 class="text-xl font-bold mb-4 text-purple-700">أنواع الشبكات:</h4>
+                            <ul class="space-y-3">
+                                <li class="flex items-start">
+                                    <i class="fas fa-circle text-xs text-purple-500 mt-1.5 ml-2"></i>
+                                    <div>
+                                        <span class="font-bold">شبكة أعمدة (Column grid):</span> 12-column شائعة على الويب.
+                                    </div>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-circle text-xs text-purple-500 mt-1.5 ml-2"></i>
+                                    <div>
+                                        <span class="font-bold">شبكة أساسية (Baseline grid):</span> لترتيب النصوص على محاذاة خطوط كتابة متسقة.
+                                    </div>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-circle text-xs text-purple-500 mt-1.5 ml-2"></i>
+                                    <div>
+                                        <span class="font-bold">شبكة وحدة (Modular grid):</span> مربعات/وحدات متساوية للواجهات المعقدة.
+                                    </div>
+                                </li>
+                            </ul>
+                            
+                            <div class="mt-6 bg-gray-100 p-4 rounded-lg">
+                                <h4 class="font-bold mb-2">مكونات الشبكة:</h4>
+                                <p>الأعمدة (columns)، الحواف (margins)، المسافات بين الأعمدة (gutters)، العرض المحتوى (container width).</p>
+                            </div>
+                            
+                            <div class="mt-4 bg-gray-100 p-4 rounded-lg">
+                                <h4 class="font-bold mb-2">فضائلها:</h4>
+                                <p>تضمن تناسق، سهولة الاستجابة (responsive)، تسريع عملية التصميم والتطوير.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex flex-col justify-center">
+                            <div class="mb-6">
+                                <h4 class="font-bold mb-2">شبكة 12 عمود (12-column grid)</h4>
+                                <div class="grid-system">
+                                    <div class="grid-column">1</div>
+                                    <div class="grid-column">2</div>
+                                    <div class="grid-column">3</div>
+                                    <div class="grid-column">4</div>
+                                    <div class="grid-column">5</div>
+                                    <div class="grid-column">6</div>
+                                    <div class="grid-column">7</div>
+                                    <div class="grid-column">8</div>
+                                    <div class="grid-column">9</div>
+                                    <div class="grid-column">10</div>
+                                    <div class="grid-column">11</div>
+                                    <div class="grid-column">12</div>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <h4 class="font-bold mb-2">مثال على استخدام الشبكة</h4>
+                                <div class="bg-white p-4 rounded-lg border border-gray-200">
+                                    <div class="grid grid-cols-12 gap-2">
+                                        <div class="col-span-12 bg-indigo-100 p-2 rounded text-center mb-2">Header (12 columns)</div>
+                                        <div class="col-span-8 bg-purple-100 p-2 rounded text-center mb-2">Main Content (8 columns)</div>
+                                        <div class="col-span-4 bg-pink-100 p-2 rounded text-center mb-2">Sidebar (4 columns)</div>
+                                        <div class="col-span-12 bg-gray-100 p-2 rounded text-center">Footer (12 columns)</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Examples Section -->
+    <section id="examples" class="section-padding bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="text-3xl font-bold mb-4">أمثلة توضيحية</h2>
+                <div class="w-24 h-1 bg-indigo-600 mx-auto"></div>
+                <p class="mt-4 text-gray-600 max-w-2xl mx-auto">5 أمثلة متدرجة في الصعوبة</p>
+            </div>
+            
+            <div class="max-w-4xl mx-auto space-y-8">
+                <!-- Example 1 -->
+                <div class="bg-gray-50 rounded-xl p-8 card-shadow" data-aos="fade-up">
+                    <h3 class="text-xl font-bold mb-4 text-indigo-700">مثال 1 — سهل: شريط أيقونات في تطبيق</h3>
+                    <div class="flex flex-col md:flex-row items-center gap-6">
+                        <div class="flex-1">
+                            <div class="bg-white p-6 rounded-lg mb-4">
+                                <div class="flex justify-around">
+                                    <div class="text-center">
+                                        <div class="w-12 h-12 rounded-full bg-indigo-100 flex items-center justify-center mx-auto mb-2">
+                                            <i class="fas fa-home text-indigo-600"></i>
+                                        </div>
+                                        <span class="text-xs">الرئيسية</span>
+                                    </div>
+                                    <div class="text-center">
+                                        <div class="w-12 h-12 rounded-full bg-gray-100 flex items-center justify-center mx-auto mb-2">
+                                            <i class="fas fa-search text-gray-600"></i>
+                                        </div>
+                                        <span class="text-xs">بحث</span>
+                                    </div>
+                                    <div class="text-center">
+                                        <div class="w-12 h-12 rounded-full bg-indigo-600 flex items-center justify-center mx-auto mb-2">
+                                            <i class="fas fa-plus text-white"></i>
+                                        </div>
+                                        <span class="text-xs">إضافة</span>
+                                    </div>
+                                    <div class="text-center">
+                                        <div class="w-12 h-12 rounded-full bg-gray-100 flex items-center justify-center mx-auto mb-2">
+                                            <i class="fas fa-bell text-gray-600"></i>
+                                        </div>
+                                        <span class="text-xs">إشعارات</span>
+                                    </div>
+                                    <div class="text-center">
+                                        <div class="w-12 h-12 rounded-full bg-gray-100 flex items-center justify-center mx-auto mb-2">
+                                            <i class="fas fa-user text-gray-600"></i>
+                                        </div>
+                                        <span class="text-xs">حسابي</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="bg-yellow-50 p-4 rounded-lg">
+                                <p class="font-medium">المشكلة: مجموعة أيقونات في شريط سفلي.</p>
+                                <p class="font-medium">التخطيط: استخدم شبكة 5 أعمدة (كل أيقونة بعمود).</p>
+                                <p class="font-medium">الطبقات: أيقونات فوق الخلفية، indicator (نقطة) فوق الأيقونة النشطة.</p>
+                                <p class="font-medium">النتيجة: توازن بصري وسهل الاستخدام.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Example 2 -->
+                <div class="bg-gray-50 rounded-xl p-8 card-shadow" data-aos="fade-up">
+                    <h3 class="text-xl font-bold mb-4 text-indigo-700">مثال 2 — سهل/متوسط: بطاقة منتج بسيطة</h3>
+                    <div class="flex flex-col md:flex-row items-center gap-6">
+                        <div class="flex-1">
+                            <div class="bg-white p-6 rounded-lg mb-4">
+                                <div class="flex flex-col md:flex-row gap-6">
+                                    <div class="md:w-1/3">
+                                        <div class="bg-gray-200 h-40 rounded-lg flex items-center justify-center">
+                                            <i class="fas fa-image text-gray-400 text-3xl"></i>
+                                        </div>
+                                    </div>
+                                    <div class="md:w-2/3">
+                                        <h4 class="text-lg font-bold mb-2">عنوان المنتج</h4>
+                                        <p class="text-gray-600 mb-4">وصف قصير للمنتج يوضح مميزاته وفوائده للمستخدم.</p>
+                                        <div class="flex justify-between items-center">
+                                            <span class="text-lg font-bold text-indigo-600">199 ريال</span>
+                                            <button class="px-4 py-2 bg-indigo-600 text-white rounded-lg">أضف للسلة</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="bg-yellow-50 p-4 rounded-lg">
+                                <p class="font-medium">التخطيط: عمود واحد للنص، صورة على اليسار في شاشة كبيرة.</p>
+                                <p class="font-medium">الطبقات: الظل (shadow) للبطاقة، زر CTA فوق صورة عند hover.</p>
+                                <p class="font-medium">ملاحظة: استخدم تباين لون للزر عشان يبرز.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Example 3 -->
+                <div class="bg-gray-50 rounded-xl p-8 card-shadow" data-aos="fade-up">
+                    <h3 class="text-xl font-bold mb-4 text-indigo-700">مثال 3 — متوسط: صفحة هبوط (Landing Hero)</h3>
+                    <div class="flex flex-col md:flex-row items-center gap-6">
+                        <div class="flex-1">
+                            <div class="bg-white p-6 rounded-lg mb-4">
+                                <div class="relative h-64 rounded-lg overflow-hidden mb-4">
+                                    <div class="absolute inset-0 bg-gradient-to-r from-indigo-500 to-purple-600"></div>
+                                    <div class="absolute inset-0 flex items-center justify-center">
+                                        <div class="text-center text-white p-4">
+                                            <h2 class="text-3xl font-bold mb-4">عنوان رئيسي للصفحة</h2>
+                                            <p class="text-xl mb-6">نص فرعي يوضح قيمة المنتج أو الخدمة المقدمة</p>
+                                            <button class="px-6 py-3 bg-white text-indigo-600 rounded-lg font-bold">ابدأ الآن</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-2 gap-4">
+                                    <div class="bg-gray-100 p-4 rounded-lg">
+                                        <h4 class="font-bold mb-2">النص</h4>
+                                        <p>يأخذ 6 أعمدة من الشبكة</p>
+                                    </div>
+                                    <div class="bg-gray-100 p-4 rounded-lg">
+                                        <h4 class="font-bold mb-2">الصورة</h4>
+                                        <p>تأخذ 6 أعمدة من الشبكة</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="bg-yellow-50 p-4 rounded-lg">
+                                <p class="font-medium">التخطيط: شبكة 12 عمود؛ النص ياخد 6 أعمدة، الصورة 6.</p>
+                                <p class="font-medium">الطبقات: خلفية تحتوي gradient، فوقها صورة، وفوق الصورة overlay نصي شبه شفاف.</p>
+                                <p class="font-medium">النتيجة: تركز على عنوان واضح والـ CTA.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Example 4 -->
+                <div class="bg-gray-50 rounded-xl p-8 card-shadow" data-aos="fade-up">
+                    <h3 class="text-xl font-bold mb-4 text-indigo-700">مثال 4 — صعب: لوحة تحكم Dashboard</h3>
+                    <div class="flex flex-col md:flex-row items-center gap-6">
+                        <div class="flex-1">
+                            <div class="bg-white p-6 rounded-lg mb-4">
+                                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+                                    <div class="bg-indigo-50 p-4 rounded-lg">
+                                        <h4 class="font-bold text-indigo-700 mb-2">المستخدمون</h4>
+                                        <p class="text-2xl font-bold">1,254</p>
+                                        <p class="text-green-600 text-sm">+12% من الشهر الماضي</p>
+                                    </div>
+                                    <div class="bg-purple-50 p-4 rounded-lg">
+                                        <h4 class="font-bold text-purple-700 mb-2">المبيعات</h4>
+                                        <p class="text-2xl font-bold">45,789 ريال</p>
+                                        <p class="text-green-600 text-sm">+8% من الشهر الماضي</p>
+                                    </div>
+                                    <div class="bg-pink-50 p-4 rounded-lg">
+                                        <h4 class="font-bold text-pink-700 mb-2">التحويلات</h4>
+                                        <p class="text-2xl font-bold">24.5%</p>
+                                        <p class="text-red-600 text-sm">-3% من الشهر الماضي</p>
+                                    </div>
+                                </div>
+                                <div class="bg-gray-100 p-4 rounded-lg">
+                                    <div class="flex justify-between items-center mb-2">
+                                        <h4 class="font-bold">الإحصائيات الشهرية</h4>
+                                        <button class="px-3 py-1 bg-indigo-600 text-white rounded text-sm">عرض التفاصيل</button>
+                                    </div>
+                                    <div class="h-32 bg-white rounded flex items-center justify-center">
+                                        <i class="fas fa-chart-line text-gray-400 text-3xl"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="bg-yellow-50 p-4 rounded-lg">
+                                <p class="font-medium">التخطيط: modular grid مع أعمدة للبطاقات (cards).</p>
+                                <p class="font-medium">الطبقات: عناصر تفاعلية (modals, tooltips) تظهر على الطبقة العليا؛ محتوى الخلفية يصبح معتم عند ظهور مودال.</p>
+                                <p class="font-medium">ملاحظة: الترتيب البصري يوجه المستخدم للـ KPI الأكثر أهمية.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Example 5 -->
+                <div class="bg-gray-50 rounded-xl p-8 card-shadow" data-aos="fade-up">
+                    <h3 class="text-xl font-bold mb-4 text-indigo-700">مثال 5 — صعب جدًا: صفحة مجلة (مطبوع/رقمي) متعددة الأعمدة</h3>
+                    <div class="flex flex-col md:flex-row items-center gap-6">
+                        <div class="flex-1">
+                            <div class="bg-white p-6 rounded-lg mb-4">
+                                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                    <div class="md:col-span-2">
+                                        <h3 class="text-2xl font-bold mb-3">عنوان المقال الرئيسي</h3>
+                                        <p class="mb-4">هذا مثال على نص مقال طويل في صفحة مجلة. يتم ترتيب النص في أعمدة متعددة مع الحفاظ على المحاذاة والتوازن البصري. يتم استخدام شبكة أساسية لضمان أن جميع الأسطر متساوية في الارتفاع ومحاذاة بشكل جيد.</p>
+                                        <p>يستمر النص في العمود الثاني مع الحفاظ على نفس المسافات والمحاذاة. هذا النوع من التخطيط شائع في المجلات والصحف والمواقع الإخبارية التي تحتوي على كميات كبيرة من النصوص.</p>
+                                    </div>
+                                    <div>
+                                        <div class="bg-gray-200 h-40 rounded-lg mb-4 flex items-center justify-center">
+                                            <i class="fas fa-image text-gray-400 text-3xl"></i>
+                                        </div>
+                                        <p class="text-sm text-gray-600">صورة توضيحية للمقال</p>
+                                    </div>
+                                </div>
+                                <div class="border-t pt-4 mt-4">
+                                    <h4 class="font-bold mb-2">مقالات أخرى</h4>
+                                    <div class="grid grid-cols-2 gap-4">
+                                        <div class="border-l-4 border-indigo-500 pl-3">
+                                            <h5 class="font-bold">عنوان مقال فرعي</h5>
+                                            <p class="text-sm text-gray-600">وصف قصير للمقال</p>
+                                        </div>
+                                        <div class="border-l-4 border-purple-500 pl-3">
+                                            <h5 class="font-bold">عنوان مقال فرعي</h5>
+                                            <p class="text-sm text-gray-600">وصف قصير للمقال</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="bg-yellow-50 p-4 rounded-lg">
+                                <p class="font-medium">التخطيط: شبكة أعمدة ثابتة (مثلاً 12) + baseline grid للنصوص والطباعة.</p>
+                                <p class="font-medium">الطبقات: صور تمتد عبر أعمدة متعددة، captions فوق الصور، وoverlays لفواصل الأقسام.</p>
+                                <p class="font-medium">التعقيد: المحافظة على توازن النص والصور عبر الصفحة والتأكد من محاذاة baseline لكل الفقرات.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- UI/UX Section -->
+    <section id="ui-ux" class="section-padding bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="text-3xl font-bold mb-4">دور التخطيط والطبقات في مجال UI / UX</h2>
+                <div class="w-24 h-1 bg-indigo-600 mx-auto"></div>
+                <p class="mt-4 text-gray-600 max-w-2xl mx-auto">شرح تفصيلي ممل</p>
+            </div>
+            
+            <div class="max-w-4xl mx-auto space-y-8">
+                <!-- UX Impact -->
+                <div class="bg-white rounded-xl p-8 card-shadow" data-aos="fade-up">
+                    <h3 class="text-xl font-bold mb-4 text-indigo-700">كيف يؤثر التخطيط على تجربة المستخدم (UX)</h3>
+                    <div class="space-y-4">
+                        <div class="bg-gray-50 p-4 rounded-lg">
+                            <h4 class="font-bold mb-2 text-purple-700">توجيه الانتباه</h4>
+                            <p>التخطيط الجيد يقلّل وقت البحث عن المعلومات — المستخدم يلاقي المطلوب بسرعة.</p>
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-lg">
+                            <h4 class="font-bold mb-2 text-purple-700">الوضوح والسرعة</h4>
+                            <p>واجهة مرتبة تقلل الحمل المعرفي (cognitive load).</p>
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-lg">
+                            <h4 class="font-bold mb-2 text-purple-700">التسلسل المنطقي</h4>
+                            <p>ترتيب العناصر يحدد مسار المستخدم (مثلاً: من العنوان → الفوائد → الشهادة → CTA).</p>
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-lg">
+                            <h4 class="font-bold mb-2 text-purple-700">الثقة والقابلية للاستخدام</h4>
+                            <p>تصميم منظم يعطي إحساس بالمصداقية والاحترافية.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Layers Impact -->
+                <div class="bg-white rounded-xl p-8 card-shadow" data-aos="fade-up">
+                    <h3 class="text-xl font-bold mb-4 text-indigo-700">كيف تؤثر الطبقات على التجربة</h3>
+                    <div class="space-y-4">
+                        <div class="bg-gray-50 p-4 rounded-lg">
+                            <h4 class="font-bold mb-2 text-purple-700">التحكم في العمق</h4>
+                            <p>الطبقات بتحدد مين يشاهد ماذا أولًا (modal > page content).</p>
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-lg">
+                            <h4 class="font-bold mb-2 text-purple-700">التعامل مع الأخطاء والإشعارات</h4>
+                            <p>إشعارات مهمة تظهر في طبقة أعلى وعادةً تتفاعل مع المستخدم.</p>
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-lg">
+                            <h4 class="font-bold mb-2 text-purple-700">تجربة تفاعلية أنعم</h4>
+                            <p>overlays، dropdowns، tooltips كلها طبقات—لو ممسكة كويس بتكون سلسة ومفهومة.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Developer Handoff -->
+                <div class="bg-white rounded-xl p-8 card-shadow" data-aos="fade-up">
+                    <h3 class="text-xl font-bold mb-4 text-indigo-700">من ناحية التطوير (Developer handoff)</h3>
+                    <p>تطبيق شبكة واضحة/قواعد طبقات (z-index policy) يسهل ترجمة التصميم لكود (CSS Grid / Flexbox / z-index).</p>
+                    <p>أسماء الطبقات المنظمة (naming conventions) تقلل الأخطاء أثناء التنفيذ.</p>
+                    <div class="mt-4 bg-gray-100 p-4 rounded-lg">
+                        <h4 class="font-bold mb-2">مثال على سياسة z-index</h4>
+                        <ul class="space-y-1">
+                            <li>• Tooltip: 1000</li>
+                            <li>• Modal: 900</li>
+                            <li>• Dropdown: 800</li>
+                            <li>• Header: 100</li>
+                            <li>• Default: 1</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Accessibility -->
+                <div class="bg-white rounded-xl p-8 card-shadow" data-aos="fade-up">
+                    <h3 class="text-xl font-bold mb-4 text-indigo-700">Accessibility (قابلية الوصول)</h3>
+                    <div class="space-y-4">
+                        <div class="bg-gray-50 p-4 rounded-lg">
+                            <h4 class="font-bold mb-2 text-purple-700">التنقل</h4>
+                            <p>ترتيب العناصر واتباع الشبكة يعزز التنقل بالكيبورد.</p>
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-lg">
+                            <h4 class="font-bold mb-2 text-purple-700">التباين</h4>
+                            <p>تباين الألوان والمواضع مهمة لذوي الاحتياجات البصرية.</p>
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-lg">
+                            <h4 class="font-bold mb-2 text-purple-700">DOM Order</h4>
+                            <p>التسلسل المنطقي في DOM يجب يطابق الترتيب البصري عشان قارئات الشاشة تشتغل صح.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Performance -->
+                <div class="bg-white rounded-xl p-8 card-shadow" data-aos="fade-up">
+                    <h3 class="text-xl font-bold mb-4 text-indigo-700">الأداء</h3>
+                    <p>استخدام طبقات كثيرة مع ظلال وصور شفافة ممكن يبطئ الصفحة — لازم توازن بين الجمالية والأداء.</p>
+                    <div class="mt-4 bg-gray-100 p-4 rounded-lg">
+                        <h4 class="font-bold mb-2">نصائح لتحسين الأداء</h4>
+                        <ul class="space-y-1">
+                            <li>• تقليل عدد الطبقات غير الضرورية</li>
+                            <li>• استخدام CSS transforms بدلاً من تغيير المواقع</li>
+                            <li>• تجنب الظلال المعقدة على العناصر المتحركة</li>
+                            <li>• استخدام will-change بحذر للعناصر التي ستتغير</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- UI/UX Examples Section -->
+    <section class="section-padding bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="text-3xl font-bold mb-4">أمثلة توضيحية خاصة بدور التخطيط/الطبقات في UI/UX</h2>
+                <div class="w-24 h-1 bg-indigo-600 mx-auto"></div>
+            </div>
+            
+            <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Example 1 -->
+                <div class="bg-gray-50 rounded-xl p-6 card-shadow" data-aos="fade-right">
+                    <h3 class="text-xl font-bold mb-4 text-indigo-700">اختيار موضع زر الإجراء الأساسي (Primary CTA)</h3>
+                    <div class="space-y-4">
+                        <div class="bg-white p-4 rounded-lg">
+                            <div class="flex justify-center mb-4">
+                                <button class="px-6 py-3 bg-indigo-600 text-white rounded-lg font-bold">اشترك الآن</button>
+                            </div>
+                            <p class="text-center">زر CTA في منطقة ذات وزن بصري عالي</p>
+                        </div>
+                        <p class="text-sm">لو عايز تحويل (conversion)، خلي الـCTA ظاهر في منطقة ذات وزن بصري عالي (أسفل اليسار/يمين أو فوق الـfold حسب الثقافة).</p>
+                    </div>
+                </div>
+                
+                <!-- Example 2 -->
+                <div class="bg-gray-50 rounded-xl p-6 card-shadow" data-aos="fade-left">
+                    <h3 class="text-xl font-bold mb-4 text-indigo-700">مودال تسجيل الدخول</h3>
+                    <div class="space-y-4">
+                        <div class="bg-white p-4 rounded-lg relative">
+                            <div class="absolute inset-0 bg-black bg-opacity-50 rounded-lg"></div>
+                            <div class="relative bg-white p-6 rounded-lg max-w-md mx-auto">
+                                <h4 class="text-xl font-bold mb-4">تسجيل الدخول</h4>
+                                <div class="space-y-3">
+                                    <input type="email" placeholder="البريد الإلكتروني" class="w-full p-2 border rounded">
+                                    <input type="password" placeholder="كلمة المرور" class="w-full p-2 border rounded">
+                                    <button class="w-full py-2 bg-indigo-600 text-white rounded-lg">دخول</button>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="text-sm">طبقة مودال مع back-drop شبه شفاف تمنع التفاعل مع الخلفية وتوجه المستخدم لإنهاء المهمة.</p>
+                    </div>
+                </div>
+                
+                <!-- Example 3 -->
+                <div class="bg-gray-50 rounded-xl p-6 card-shadow" data-aos="fade-right">
+                    <h3 class="text-xl font-bold mb-4 text-indigo-700">قائمة منسدلة متعددة المستويات (Mega Menu)</h3>
+                    <div class="space-y-4">
+                        <div class="bg-white p-4 rounded-lg">
+                            <div class="flex justify-center mb-4">
+                                <div class="relative">
+                                    <button class="px-4 py-2 bg-gray-200 rounded-lg">القائمة الرئيسية</button>
+                                    <div class="absolute top-full left-0 mt-1 w-64 bg-white shadow-lg rounded-lg p-4">
+                                        <div class="grid grid-cols-2 gap-4">
+                                            <div>
+                                                <h5 class="font-bold mb-2">المنتجات</h5>
+                                                <ul class="space-y-1">
+                                                    <li><a href="#" class="text-sm">منتج 1</a></li>
+                                                    <li><a href="#" class="text-sm">منتج 2</a></li>
+                                                </ul>
+                                            </div>
+                                            <div>
+                                                <h5 class="font-bold mb-2">الخدمات</h5>
+                                                <ul class="space-y-1">
+                                                    <li><a href="#" class="text-sm">خدمة 1</a></li>
+                                                    <li><a href="#" class="text-sm">خدمة 2</a></li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="text-sm">استخدم طبقات لكل مستوى لتفادي قص المحتوى وتسهيل التركيز.</p>
+                    </div>
+                </div>
+                
+                <!-- Example 4 -->
+                <div class="bg-gray-50 rounded-xl p-6 card-shadow" data-aos="fade-left">
+                    <h3 class="text-xl font-bold mb-4 text-indigo-700">شبكة بطاقات قابلة لإعادة الترتيب (Responsive Card Grid)</h3>
+                    <div class="space-y-4">
+                        <div class="bg-white p-4 rounded-lg">
+                            <div class="grid grid-cols-3 gap-2 mb-2">
+                                <div class="bg-indigo-100 p-2 rounded text-center">1</div>
+                                <div class="bg-indigo-100 p-2 rounded text-center">2</div>
+                                <div class="bg-indigo-100 p-2 rounded text-center">3</div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2 mb-2">
+                                <div class="bg-indigo-100 p-2 rounded text-center">1</div>
+                                <div class="bg-indigo-100 p-2 rounded text-center">2</div>
+                            </div>
+                            <div class="grid grid-cols-1 gap-2">
+                                <div class="bg-indigo-100 p-2 rounded text-center">1</div>
+                            </div>
+                            <p class="text-center text-sm mt-2">على شاشة واسعة: 3 أعمدة، على متوسط: 2 أعمدة، على موبايل: عمود واحد</p>
+                        </div>
+                        <p class="text-sm">على شاشة واسعة 4 أعمدة، على موبايل عمود واحد — الشبكة تحافظ على الاتساق.</p>
+                    </div>
+                </div>
+                
+                <!-- Example 5 -->
+                <div class="bg-gray-50 rounded-xl p-6 card-shadow md:col-span-2" data-aos="fade-up">
+                    <h3 class="text-xl font-bold mb-4 text-indigo-700">محاذاة نص على baseline grid</h3>
+                    <div class="space-y-4">
+                        <div class="bg-white p-6 rounded-lg">
+                            <div class="space-y-4">
+                                <div>
+                                    <h4 class="text-lg font-bold">عنوان المقال الأول</h4>
+                                    <p>هذا نص من مقال أول. يتم محاذاة جميع الأسطر على نفس الخط الأساسي لضمان توازن بصري وقراءة مريحة.</p>
+                                </div>
+                                <div>
+                                    <h4 class="text-lg font-bold">عنوان المقال الثاني</h4>
+                                    <p>هذا نص من مقال ثانٍ. حتى مع اختلاف حجم العناوين، يتم الحفاظ على المحاذاة الأساسية للنصوص.</p>
+                                </div>
+                            </div>
+                            <div class="mt-4 border-t pt-4">
+                                <p class="text-sm text-gray-600">جميع الفقرات محاذاة على نفس الخط الأساسي (baseline grid)</p>
+                            </div>
+                        </div>
+                        <p class="text-center text-sm">عند وجود مقالات متعددة، اتباع baseline grid يخلي القراءة مريحة والنصوص مرتبة.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Best Practices Section -->
+    <section class="section-padding bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="text-3xl font-bold mb-4">قواعد عملية / Best Practices</h2>
+                <div class="w-24 h-1 bg-indigo-600 mx-auto"></div>
+                <p class="mt-4 text-gray-600 max-w-2xl mx-auto">مختصر مفيد</p>
+            </div>
+            
+            <div class="max-w-4xl mx-auto bg-white rounded-xl p-8 card-shadow" data-aos="fade-up">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-indigo-50 p-6 rounded-lg">
+                        <h3 class="text-lg font-bold mb-3 text-indigo-700">تنظيم الطبقات</h3>
+                        <ul class="space-y-2">
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-500 mt-1 ml-2"></i>
+                                <span>سمّ الlayers بطريقة وصفية.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-500 mt-1 ml-2"></i>
+                                <span>ضع سياسة z-index (مثلاً: modal=1000, tooltip=1100).</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-500 mt-1 ml-2"></i>
+                                <span>استخدم مجموعات (groups) للعناصر ذات الصلة.</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="bg-purple-50 p-6 rounded-lg">
+                        <h3 class="text-lg font-bold mb-3 text-purple-700">التخطيط والشبكات</h3>
+                        <ul class="space-y-2">
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-500 mt-1 ml-2"></i>
+                                <span>ابدأ بشبكة ثم ضع المكونات (don’t design with arbitrary positions).</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-500 mt-1 ml-2"></i>
+                                <span>استخدم المسافات الفارغة بذكاء — مش كل شيء محتاج يملأ.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-500 mt-1 ml-2"></i>
+                                <span>حافظ على تناسق المسافات بين العناصر.</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="bg-pink-50 p-6 rounded-lg">
+                        <h3 class="text-lg font-bold mb-3 text-pink-700">التوازن والهرمية</h3>
+                        <ul class="space-y-2">
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-500 mt-1 ml-2"></i>
+                                <span>تأكد إن DOM order يطابق الترتيب البصري للأولوية.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-500 mt-1 ml-2"></i>
+                                <span>استخدم الحجم واللون والتباين لخلق هرمية بصرية واضحة.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-500 mt-1 ml-2"></i>
+                                <span>اختبر التوازن البصري عن طريق إغلاق عين للحظة ثم فتحها.</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="bg-yellow-50 p-6 rounded-lg">
+                        <h3 class="text-lg font-bold mb-3 text-yellow-700">الأداء والوصولية</h3>
+                        <ul class="space-y-2">
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-500 mt-1 ml-2"></i>
+                                <span>لا تفرط في الظلال والشفافية لو هتأثر على الأداء.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-500 mt-1 ml-2"></i>
+                                <span>تأكد من قابلية الوصول لذوي الاحتياجات الخاصة.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-500 mt-1 ml-2"></i>
+                                <span>اختبر التصميم على أحجام شاشات مختلفة.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quiz Section -->
+    <section id="quiz" class="section-padding bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="text-3xl font-bold mb-4">اختبار التخطيط والطبقات</h2>
+                <div class="w-24 h-1 bg-indigo-600 mx-auto"></div>
+                <p class="mt-4 text-gray-600 max-w-2xl mx-auto">10 أسئلة اختيار من متعدد — للتأكد من الفهم</p>
+            </div>
+            
+            <div class="max-w-3xl mx-auto bg-white rounded-xl card-shadow p-8" data-aos="fade-up">
+                <div class="mb-6">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="text-sm font-medium">السؤال <span id="current-question">1</span> من 10</span>
+                        <span class="text-sm font-medium">النتيجة: <span id="score">0</span>/10</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress" style="width: 10%"></div>
+                    </div>
+                </div>
+                
+                <div id="quiz-container" class="question-container">
+                    <!-- Question 1 -->
+                    <div class="question active" id="question-1">
+                        <h3 class="text-xl font-bold mb-6">أي نوع من التوازن يعطي مظهرًا رسميًا ومرتبًا؟</h3>
+                        <div class="space-y-3">
+                            <div class="quiz-option border border-gray-300 rounded-lg p-4 cursor-pointer" data-question="1" data-option="A" data-correct="false">
+                                أ. غير متماثل
+                            </div>
+                            <div class="quiz-option border border-gray-300 rounded-lg p-4 cursor-pointer" data-question="1" data-option="B" data-correct="true">
+                                ب. متماثل
+                            </div>
+                            <div class="quiz-option border border-gray-300 rounded-lg p-4 cursor-pointer" data-question="1" data-option="C" data-correct="false">
+                                ج. شعاعي
+                            </div>
+                            <div class="quiz-option border border-gray-300 rounded-lg p-4 cursor-pointer" data-question="1" data-option="D" data-correct="false">
+                                د. موزاييك
+                            </div>
+                        </div>
+                        <div class="flex justify-between mt-6">
+                            <button class="bg-gray-300 text-gray-700 px-6 py-3 rounded-lg font-medium disabled" id="prev-1" onclick="prevQuestion()" disabled>
+                                السابق
+                            </button>
+                            <button class="bg-indigo-600 text-white px-6 py-3 rounded-lg font-medium hidden" id="next-1" onclick="nextQuestion()">
+                                التالي
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Question 2 -->
+                    <div class="question hidden" id="question-2">
+                        <h3 class="text-xl font-bold mb-6">ماذا يُقصد بـ "gutters" في الشبكات؟</h3>
+                        <div class="space-y-3">
+                            <div class="quiz-option border border-gray-300 rounded-lg p-4 cursor-pointer" data-question="2" data-option="A" data-correct="false">
+                                أ. حجم الخط
+                            </div>
+                            <div class="quiz-option border border-gray-300 rounded-lg p-4 cursor-pointer" data-question="2" data-option="B" data-correct="true">
+                                ب. المسافات بين الأعمدة
+                            </div>
+                            <div class="quiz-option border border-gray-300 rounded-lg p-4 cursor-pointer" data-question="2" data-option="C" data-correct="false">
+                                ج. لون الخلفية
+                            </div>
+                            <div class="quiz-option border border-gray-300 rounded-lg p-4 cursor-pointer" data-question="2" data-option="D" data-correct="false">
+                                د. الهامش الخارجي للحاوية
+                            </div>
+                        </div>
+                        <div class="flex justify-between mt-6">
+                            <button class="bg-gray-300 text-gray-700 px-6 py-3 rounded-lg font-medium" id="prev-2" onclick="prevQuestion()">
+                                السابق
+                            </button>
+                            <button class="bg-indigo-600 text-white px-6 py-3 rounded-lg font-medium hidden" id="next-2" onclick="nextQuestion()">
+                                التالي
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Question 3 -->
+                    <div class="question hidden" id="question-3">
+                        <h3 class="text-xl font-bold mb-6">أيٌّ من التالي يُستخدم لتحديد أي طبقة تظهر فوق الأخرى في CSS؟</h3>
+                        <div class="space-y-3">
+                            <div class="quiz-option border border-gray-300 rounded-lg p-4 cursor-pointer" data-question="3" data-option="A" data-correct="false">
+                                أ. padding
+                            </div>
+                            <div class="quiz-option border border-gray-300 rounded-lg p-4 cursor-pointer" data-question="3" data-option="B" data-correct="true">
+                                ب. z-index
+                            </div>
+                            <div class="quiz-option border border-gray-300 rounded-lg p-4 cursor-pointer" data-question="3" data-option="C" data-correct="false">
+                                ج. display
+                            </div>
+                            <div class="quiz-option border border-gray-300 rounded-lg p-4 cursor-pointer" data-question="3" data-option="D" data-correct="false">
+                                د. float
+                            </div>
+                        </div>
+                        <div class="flex justify-between mt-6">
+                            <button class="bg-gray-300 text-gray-700 px-6 py-3 rounded-lg font-medium" id="prev-3" onclick="prevQuestion()">
+                                السابق
+                            </button>
+                            <button class="bg-indigo-600 text-white px-6 py-3 rounded-lg font-medium hidden" id="next-3" onclick="nextQuestion()">
+                                التالي
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Question 4 -->
+                    <div class="question hidden" id="question-4">
+                        <h3 class="text-xl font-bold mb-6">أي نمط ترتيب بصري شائع في صفحات الويب الإخبارية حيث العين تتحرك على شكل حرف F؟</h3>
+                        <div class="space-y-3">
+                            <div class="quiz-option border border-gray-300 rounded-lg p-4 cursor-pointer" data-question="4" data-option="A" data-correct="false">
+                                أ. Z-pattern
+                            </div>
+                            <div class="quiz-option border border-gray-300 rounded-lg p-4 cursor-pointer" data-question="4" data-option="B" data-correct="false">
+                                ب. Grid pattern
+                            </div>
+                            <div class="quiz-option border border-gray-300 rounded-lg p-4 cursor-pointer" data-question="4" data-option="C" data-correct="true">
+                                ج. F-pattern
+                            </div>
+                            <div class="quiz-option border border-gray-300 rounded-lg p-4 cursor-pointer" data-question="4" data-option="D" data-correct="false">
+                                د. Radial pattern
+                            </div>
+                        </div>
+                        <div class="flex justify-between mt-6">
+                            <button class="bg-gray-300 text-gray-700 px-6 py-3 rounded-lg font-medium" id="prev-4" onclick="prevQuestion()">
+                                السابق
+                            </button>
+                            <button class="bg-indigo-600 text-white px-6 py-3 rounded-lg font-medium hidden" id="next-4" onclick="nextQuestion()">
+                                التالي
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Question 5 -->
+                    <div class="question hidden" id="question-5">
+                        <h3 class="text-xl font-bold mb-6">ما الفائدة الرئيسية من استخدام baseline grid؟</h3>
+                        <div class="space-y-3">
+                            <div class="quiz-option border border-gray-300 rounded-lg p-4 cursor-pointer" data-question="5" data-option="A" data-correct="false">
+                                أ. تحسين الأداء
+                            </div>
+                            <div class="quiz-option border border-gray-300 rounded-lg p-4 cursor-pointer" data-question="5" data-option="B" data-correct="true">
+                                ب. ترتيب النصوص على خطوط موحدة لسهولة القراءة
+                            </div>
+                            <div class="quiz-option border border-gray-300 rounded-lg p-4 cursor-pointer" data-question="5" data-option="C" data-correct="false">
+                                ج. زيادة حجم الصور
+                            </div>
+                            <div class="quiz-option border border-gray-300 rounded-lg p-4 cursor-pointer" data-question="5" data-option="D" data-correct="false">
+                                د. عمل أنيميشن للنصوص
+                            </div>
+                        </div>
+                        <div class="flex justify-between mt-6">
+                            <button class="bg-gray-300 text-gray-700 px-6 py-3 rounded-lg font-medium" id="prev-5" onclick="prevQuestion()">
+                                السابق
+                            </button>
+                            <button class="bg-indigo-600 text-white px-6 py-3 rounded-lg font-medium hidden" id="next-5" onclick="nextQuestion()">
+                                التالي
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Question 6 -->
+                    <div class="question hidden" id="question-6">
+                        <h3 class="text-xl font-bold mb-6">عندما يظهر modal، ماذا يجب أن يحدث للخلفية عادةً؟</h3>
+                        <div class="space-y-3">
+                            <div class="quiz-option border border-gray-300 rounded-lg p-4 cursor-pointer" data-question="6" data-option="A" data-correct="false">
+                                أ. تظل قابلة للتفاعل
+                            </div>
+                            <div class="quiz-option border border-gray-300 rounded-lg p-4 cursor-pointer" data-question="6" data-option="B" data-correct="true">
+                                ب. تصبح معتمة أو غير قابلة للتفاعل
+                            </div>
+                            <div class="quiz-option border border-gray-300 rounded-lg p-4 cursor-pointer" data-question="6" data-option="C" data-correct="false">
+                                ج. تتحرك للخلف بسرعة
+                            </div>
+                            <div class="quiz-option border border-gray-300 rounded-lg p-4 cursor-pointer" data-question="6" data-option="D" data-correct="false">
+                                د. تتحول إلى صورة متحركة
+                            </div>
+                        </div>
+                        <div class="flex justify-between mt-6">
+                            <button class="bg-gray-300 text-gray-700 px-6 py-3 rounded-lg font-medium" id="prev-6" onclick="prevQuestion()">
+                                السابق
+                            </button>
+                            <button class="bg-indigo-600 text-white px-6 py-3 rounded-lg font-medium hidden" id="next-6" onclick="nextQuestion()">
+                                التالي
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Question 7 -->
+                    <div class="question hidden" id="question-7">
+                        <h3 class="text-xl font-bold mb-6">أيُّ من التالي يُعتبر "وزنًا بصريًا" أكبر؟</h3>
+                        <div class="space-y-3">
+                            <div class="quiz-option border border-gray-300 rounded-lg p-4 cursor-pointer" data-question="7" data-option="A" data-correct="false">
+                                أ. عنصر صغير فاتح اللون
+                            </div>
+                            <div class="quiz-option border border-gray-300 rounded-lg p-4 cursor-pointer" data-question="7" data-option="B" data-correct="true">
+                                ب. عنصر كبير غامق اللون
+                            </div>
+                            <div class="quiz-option border border-gray-300 rounded-lg p-4 cursor-pointer" data-question="7" data-option="C" data-correct="false">
+                                ج. عنصر متوسط الحجم فاتح اللون
+                            </div>
+                            <div class="quiz-option border border-gray-300 rounded-lg p-4 cursor-pointer" data-question="7" data-option="D" data-correct="false">
+                                د. عنصر بنفس الحجم لكن دون تباين
+                            </div>
+                        </div>
+                        <div class="flex justify-between mt-6">
+                            <button class="bg-gray-300 text-gray-700 px-6 py-3 rounded-lg font-medium" id="prev-7" onclick="prevQuestion()">
+                                السابق
+                            </button>
+                            <button class="bg-indigo-600 text-white px-6 py-3 rounded-lg font-medium hidden" id="next-7" onclick="nextQuestion()">
+                                التالي
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Question 8 -->
+                    <div class="question hidden" id="question-8">
+                        <h3 class="text-xl font-bold mb-6">لماذا من المهم أن يطابق ترتيب DOM الترتيب البصري للأولوية؟</h3>
+                        <div class="space-y-3">
+                            <div class="quiz-option border border-gray-300 rounded-lg p-4 cursor-pointer" data-question="8" data-option="A" data-correct="false">
+                                أ. لتحسين SEO فقط
+                            </div>
+                            <div class="quiz-option border border-gray-300 rounded-lg p-4 cursor-pointer" data-question="8" data-option="B" data-correct="true">
+                                ب. لتحسين سهولة الوصول (Accessibility) وتجربة مساعدي الشاشة
+                            </div>
+                            <div class="quiz-option border border-gray-300 rounded-lg p-4 cursor-pointer" data-question="8" data-option="C" data-correct="false">
+                                ج. لتقليل سرعة التحميل
+                            </div>
+                            <div class="quiz-option border border-gray-300 rounded-lg p-4 cursor-pointer" data-question="8" data-option="D" data-correct="false">
+                                د. لأن المتصفحات لا تعمل بدون ذلك
+                            </div>
+                        </div>
+                        <div class="flex justify-between mt-6">
+                            <button class="bg-gray-300 text-gray-700 px-6 py-3 rounded-lg font-medium" id="prev-8" onclick="prevQuestion()">
+                                السابق
+                            </button>
+                            <button class="bg-indigo-600 text-white px-6 py-3 rounded-lg font-medium hidden" id="next-8" onclick="nextQuestion()">
+                                التالي
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Question 9 -->
+                    <div class="question hidden" id="question-9">
+                        <h3 class="text-xl font-bold mb-6">أي أداة CSS حديثة تُستخدم لبناء شبكات أعمدة مرنة responsive بسهولة؟</h3>
+                        <div class="space-y-3">
+                            <div class="quiz-option border border-gray-300 rounded-lg p-4 cursor-pointer" data-question="9" data-option="A" data-correct="false">
+                                أ. float
+                            </div>
+                            <div class="quiz-option border border-gray-300 rounded-lg p-4 cursor-pointer" data-question="9" data-option="B" data-correct="false">
+                                ب. table
+                            </div>
+                            <div class="quiz-option border border-gray-300 rounded-lg p-4 cursor-pointer" data-question="9" data-option="C" data-correct="true">
+                                ج. CSS Grid
+                            </div>
+                            <div class="quiz-option border border-gray-300 rounded-lg p-4 cursor-pointer" data-question="9" data-option="D" data-correct="false">
+                                د. position:absolute
+                            </div>
+                        </div>
+                        <div class="flex justify-between mt-6">
+                            <button class="bg-gray-300 text-gray-700 px-6 py-3 rounded-lg font-medium" id="prev-9" onclick="prevQuestion()">
+                                السابق
+                            </button>
+                            <button class="bg-indigo-600 text-white px-6 py-3 rounded-lg font-medium hidden" id="next-9" onclick="nextQuestion()">
+                                التالي
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Question 10 -->
+                    <div class="question hidden" id="question-10">
+                        <h3 class="text-xl font-bold mb-6">عند تصميم لوحة تحكم، أي ترتيب يُعطي أفضلية لعرض مؤشرات الأداء (KPIs)؟</h3>
+                        <div class="space-y-3">
+                            <div class="quiz-option border border-gray-300 rounded-lg p-4 cursor-pointer" data-question="10" data-option="A" data-correct="false">
+                                أ. وضعها داخل قائمة منسدلة
+                            </div>
+                            <div class="quiz-option border border-gray-300 rounded-lg p-4 cursor-pointer" data-question="10" data-option="B" data-correct="true">
+                                ب. وضعها في أعلى الصفحة وفي شبكة بصرية واضحة
+                            </div>
+                            <div class="quiz-option border border-gray-300 rounded-lg p-4 cursor-pointer" data-question="10" data-option="C" data-correct="false">
+                                ج. وضعها في الفوتر
+                            </div>
+                            <div class="quiz-option border border-gray-300 rounded-lg p-4 cursor-pointer" data-question="10" data-option="D" data-correct="false">
+                                د. إخفائها وراء زر
+                            </div>
+                        </div>
+                        <div class="flex justify-between mt-6">
+                            <button class="bg-gray-300 text-gray-700 px-6 py-3 rounded-lg font-medium" id="prev-10" onclick="prevQuestion()">
+                                السابق
+                            </button>
+                            <button class="bg-indigo-600 text-white px-6 py-3 rounded-lg font-medium hidden" id="next-10" onclick="showResults()">
+                                عرض النتائج
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Results -->
+                    <div class="question hidden" id="results">
+                        <h3 class="text-2xl font-bold mb-6 text-center">نتيجة الاختبار</h3>
+                        <div class="text-center mb-8">
+                            <div class="inline-block relative">
+                                <div class="w-48 h-48 rounded-full border-8 border-gray-200 flex items-center justify-center">
+                                    <span class="text-4xl font-bold" id="final-score">0/10</span>
+                                </div>
+                                <div class="absolute top-0 right-0 w-48 h-48 rounded-full border-8 border-transparent border-t-indigo-600 border-r-indigo-600 transform -rotate-45" id="score-circle"></div>
+                            </div>
+                        </div>
+                        <div class="text-center mb-8">
+                            <p class="text-xl mb-4" id="result-message">رسالة النتيجة</p>
+                            <div class="mb-6 bg-gray-100 p-4 rounded-lg" id="answer-feedback">
+                                <!-- سيتم ملؤه بالنتائج -->
+                            </div>
+                            <button class="bg-indigo-600 text-white px-6 py-3 rounded-lg font-medium" onclick="restartQuiz()">إعادة الاختبار</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Research Topics Section -->
+    <section class="section-padding bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="text-3xl font-bold mb-4">عناوين رئيسية للبحث أكثر</h2>
+                <div class="w-24 h-1 bg-indigo-600 mx-auto"></div>
+                <p class="mt-4 text-gray-600 max-w-2xl mx-auto">لو حبّيت تغوص أكتر، دور على المصادر اللي بتناقش المواضيع دي تحت العناوين دي:</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6" data-aos="fade-up">
+                <div class="bg-gray-50 p-6 rounded-xl card-shadow hover-scale">
+                    <h3 class="text-lg font-bold mb-2">قواعد وأنماط الشبكات</h3>
+                    <p class="text-gray-600 text-sm">CSS Grid vs Flexbox وتطبيقاتهما في التصميم</p>
+                </div>
+                
+                <div class="bg-gray-50 p-6 rounded-xl card-shadow hover-scale">
+                    <h3 class="text-lg font-bold mb-2">علم نفس التوازن البصري</h3>
+                    <p class="text-gray-600 text-sm">Visual Perception in UI</p>
+                </div>
+                
+                <div class="bg-gray-50 p-6 rounded-xl card-shadow hover-scale">
+                    <h3 class="text-lg font-bold mb-2">نظام الطبقات وإدارة الأصول</h3>
+                    <p class="text-gray-600 text-sm">في Figma / Sketch / Adobe XD / Photoshop</p>
+                </div>
+                
+                <div class="bg-gray-50 p-6 rounded-xl card-shadow hover-scale">
+                    <h3 class="text-lg font-bold mb-2">Baseline Grid وVertical Rhythm</h3>
+                    <p class="text-gray-600 text-sm">في التصميم الطباعي والويب</p>
+                </div>
+                
+                <div class="bg-gray-50 p-6 rounded-xl card-shadow hover-scale">
+                    <h3 class="text-lg font-bold mb-2">تصميم الهياكل</h3>
+                    <p class="text-gray-600 text-sm">Hierarchy وتأثيرها على معدل التحويل (Conversion Rate)</p>
+                </div>
+                
+                <div class="bg-gray-50 p-6 rounded-xl card-shadow hover-scale">
+                    <h3 class="text-lg font-bold mb-2">Accessibility</h3>
+                    <p class="text-gray-600 text-sm">DOM order وARIA والـFocus Management مع الطبقات</p>
+                </div>
+                
+                <div class="bg-gray-50 p-6 rounded-xl card-shadow hover-scale">
+                    <h3 class="text-lg font-bold mb-2">Performance</h3>
+                    <p class="text-gray-600 text-sm">تأثير الظلال، العتامات، والطبقات المتراكبة على أداء الصفحة</p>
+                </div>
+                
+                <div class="bg-gray-50 p-6 rounded-xl card-shadow hover-scale">
+                    <h3 class="text-lg font-bold mb-2">Design Systems</h3>
+                    <p class="text-gray-600 text-sm">قواعد الطبقات والـz-index وComponent libraries</p>
+                </div>
+                
+                <div class="bg-gray-50 p-6 rounded-xl card-shadow hover-scale">
+                    <h3 class="text-lg font-bold mb-2">Responsive Grid Systems</h3>
+                    <p class="text-gray-600 text-sm">من 12-column إلى CSS Grid المتقدم</p>
+                </div>
+                
+                <div class="bg-gray-50 p-6 rounded-xl card-shadow hover-scale">
+                    <h3 class="text-lg font-bold mb-2">حالات استخدام حقيقية</h3>
+                    <p class="text-gray-600 text-sm">case studies لـ Dashboards, Landing Pages, وE-commerce product pages</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Next Page Button -->
+    <div class="text-center py-12 bg-white">
+        <a href="./w6.html" class="inline-flex items-center bg-gradient-to-r from-indigo-600 to-purple-600 text-white px-8 py-4 rounded-full font-bold text-lg shadow-lg hover:shadow-xl transition">
+            التالي
+            <i class="fas fa-arrow-left mr-2"></i>
+        </a>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 rounded-full bg-white flex items-center justify-center text-indigo-600 font-bold text-xl mr-3">
+                            S
+                        </div>
+                        <h3 class="text-xl font-bold">Ahmed Tawheed</h3>
+                    </div>
+                    <p class="mt-2 text-gray-400">دورة التخطيط والطبقات</p>
+                </div>
+                
+                <div class="flex space-x-6 space-x-reverse">
+                    <a href="#" class="text-gray-400 hover:text-white transition">
+                        <i class="fab fa-facebook-f text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition">
+                        <i class="fab fa-twitter text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition">
+                        <i class="fab fa-instagram text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition">
+                        <i class="fab fa-linkedin-in text-xl"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>© 2025 جميع الحقوق محفوظة. تصميم وتطوير: Ahmed Tawheed</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Button -->
+    <div class="floating-button" id="scroll-to-top">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            once: true,
+            offset: 100
+        });
+
+        // Mobile Menu Toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    window.scrollTo({
+                        top: target.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    mobileMenu.classList.add('hidden');
+                }
+            });
+        });
+
+        // Scroll to Top Button
+        const scrollToTopButton = document.getElementById('scroll-to-top');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                scrollToTopButton.style.display = 'flex';
+            } else {
+                scrollToTopButton.style.display = 'none';
+            }
+        });
+        
+        scrollToTopButton.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Quiz Functionality
+        let currentQuestion = 1;
+        let score = 0;
+        const totalQuestions = 10;
+        const userAnswers = [];
+
+        // Add event listeners to all quiz options
+        document.addEventListener('DOMContentLoaded', function() {
+            const quizOptions = document.querySelectorAll('.quiz-option');
+            quizOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    const questionNum = parseInt(this.dataset.question);
+                    const optionValue = this.dataset.option;
+                    const isCorrect = this.dataset.correct === 'true';
+                    
+                    // Remove previous selections for this question
+                    const questionOptions = document.querySelectorAll(`#question-${questionNum} .quiz-option`);
+                    questionOptions.forEach(opt => {
+                        opt.classList.remove('selected', 'correct', 'incorrect');
+                    });
+                    
+                    // Mark selected option
+                    this.classList.add('selected');
+                    
+                    // Check answer
+                    checkAnswer(questionNum, this, isCorrect);
+                });
+            });
+        });
+
+        function checkAnswer(questionNum, selectedElement, isCorrect) {
+            const options = document.querySelectorAll(`#question-${questionNum} .quiz-option`);
+            const nextButton = document.getElementById(`next-${questionNum}`);
+            
+            // Disable all options for this question
+            options.forEach(option => {
+                option.style.pointerEvents = 'none';
+            });
+            
+            // Save user answer
+            userAnswers[questionNum - 1] = {
+                question: questionNum,
+                selected: selectedElement.textContent.trim(),
+                correct: isCorrect
+            };
+            
+            // Mark the selected option
+            if (isCorrect) {
+                selectedElement.classList.add('correct');
+                score++;
+                document.getElementById('score').textContent = score;
+            } else {
+                selectedElement.classList.add('incorrect');
+                
+                // Find and mark the correct option
+                options.forEach(option => {
+                    if (option.dataset.correct === 'true') {
+                        option.classList.add('correct');
+                    }
+                });
+            }
+            
+            // Show next button
+            nextButton.classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            // Hide current question
+            document.getElementById(`question-${currentQuestion}`).classList.add('hidden');
+            
+            // Move to next question
+            currentQuestion++;
+            
+            // Show next question
+            document.getElementById(`question-${currentQuestion}`).classList.remove('hidden');
+            document.getElementById('current-question').textContent = currentQuestion;
+            
+            // Update progress bar
+            const progress = (currentQuestion / totalQuestions) * 100;
+            document.getElementById('progress').style.width = `${progress}%`;
+            
+            // Update previous button state
+            if (currentQuestion > 1) {
+                document.getElementById(`prev-${currentQuestion}`).disabled = false;
+                document.getElementById(`prev-${currentQuestion}`).classList.remove('disabled');
+            }
+        }
+
+        function prevQuestion() {
+            // Hide current question
+            document.getElementById(`question-${currentQuestion}`).classList.add('hidden');
+            
+            // Move to previous question
+            currentQuestion--;
+            
+            // Show previous question
+            document.getElementById(`question-${currentQuestion}`).classList.remove('hidden');
+            document.getElementById('current-question').textContent = currentQuestion;
+            
+            // Update progress bar
+            const progress = (currentQuestion / totalQuestions) * 100;
+            document.getElementById('progress').style.width = `${progress}%`;
+            
+            // Update previous button state
+            if (currentQuestion === 1) {
+                document.getElementById(`prev-${currentQuestion}`).disabled = true;
+                document.getElementById(`prev-${currentQuestion}`).classList.add('disabled');
+            }
+        }
+
+        function showResults() {
+            // Hide current question
+            document.getElementById(`question-${currentQuestion}`).classList.add('hidden');
+            
+            // Show results
+            document.getElementById('results').classList.remove('hidden');
+            
+            // Update final score
+            document.getElementById('final-score').textContent = `${score}/${totalQuestions}`;
+            
+            // Update score circle
+            const percentage = (score / totalQuestions) * 100;
+            const circle = document.getElementById('score-circle');
+            const rotation = (percentage / 100) * 360;
+            circle.style.transform = `rotate(${rotation - 45}deg)`;
+            
+            // Update result message
+            let message = '';
+            if (score >= 9) {
+                message = 'ممتاز! لقد أتقنت التخطيط والطبقات.';
+            } else if (score >= 7) {
+                message = 'جيد جدًا! لديك فهم قوي للتخطيط والطبقات.';
+            } else if (score >= 5) {
+                message = 'جيد! يمكنك تحسين معرفتك بالتخطيط والطبقات.';
+            } else {
+                message = 'تحتاج إلى المزيد من التعلم حول التخطيط والطبقات.';
+            }
+            document.getElementById('result-message').textContent = message;
+            
+            // Show answer feedback
+            const feedbackContainer = document.getElementById('answer-feedback');
+            feedbackContainer.innerHTML = '<h4 class="font-bold mb-2">مراجعة الإجابات:</h4>';
+            
+            userAnswers.forEach((answer, index) => {
+                const questionNum = index + 1;
+                const isCorrect = answer.correct;
+                const statusClass = isCorrect ? 'correct' : 'incorrect';
+                const statusIcon = isCorrect ? 'fa-check-circle' : 'fa-times-circle';
+                const statusText = isCorrect ? 'صحيح' : 'خطأ';
+                
+                feedbackContainer.innerHTML += `
+                    <div class="mb-2 flex items-center">
+                        <span class="font-medium ml-2">السؤال ${questionNum}:</span>
+                        <span class="result-badge ${statusClass}">
+                            <i class="fas ${statusIcon} ml-1"></i>
+                            ${statusText}
+                        </span>
+                    </div>
+                `;
+            });
+        }
+
+        function restartQuiz() {
+            // Reset variables
+            currentQuestion = 1;
+            score = 0;
+            userAnswers.length = 0;
+            
+            // Reset UI
+            document.getElementById('score').textContent = score;
+            document.getElementById('current-question').textContent = currentQuestion;
+            document.getElementById('progress').style.width = '10%';
+            
+            // Hide results and show first question
+            document.getElementById('results').classList.add('hidden');
+            document.getElementById('question-1').classList.remove('hidden');
+            
+            // Reset all questions
+            for (let i = 1; i <= totalQuestions; i++) {
+                const options = document.querySelectorAll(`#question-${i} .quiz-option`);
+                const nextButton = document.getElementById(`next-${i}`);
+                const prevButton = document.getElementById(`prev-${i}`);
+                
+                options.forEach(option => {
+                    option.classList.remove('correct', 'incorrect', 'selected');
+                    option.style.pointerEvents = 'auto';
+                });
+                
+                nextButton.classList.add('hidden');
+                
+                if (i === 1) {
+                    prevButton.disabled = true;
+                    prevButton.classList.add('disabled');
+                } else {
+                    prevButton.disabled = false;
+                    prevButton.classList.remove('disabled');
+                }
+            }
+        }
+    </script>
+</body>
+</html>
